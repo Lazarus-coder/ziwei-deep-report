@@ -1,0 +1,97 @@
+/* 紫微斗数深度报告 · 设计系统
+   逆向自 Proteus 样式：暖纸底 #FAF7F1 / 酒红强调 #6A2E33 / 金 #A98746 */
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+html { background: #FAF7F1; }
+body {
+  margin: 0;
+  background: #FAF7F1;
+  color: #4A4540;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.95;
+}
+.page { width: 210mm; margin: 0 auto; padding: 14mm 13mm 16mm; }
+.serif, h1, h2, .blessing { font-family: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif; }
+
+/* ---------- 封面 ---------- */
+.cover { padding-top: 24mm; }
+.cover h1 {
+  text-align: center; font-size: 27pt; color: #423D38; font-weight: 600;
+  letter-spacing: .06em; margin: 0 0 7mm;
+}
+.cover .sub {
+  text-align: center; color: #A98746; font-size: 11pt; letter-spacing: .14em;
+  line-height: 2.3; margin-bottom: 13mm;
+}
+.introbox {
+  background: #F5EFE1; border: 1px solid #E7DCC6; padding: 12px 18px;
+  text-align: justify; color: #5A544C; line-height: 2.05; margin: 0 0 9mm;
+}
+.introbox p { margin: 0; }
+
+/* ---------- 标题体系 ---------- */
+h2.secttl {
+  text-align: center; font-size: 17pt; color: #443F39; font-weight: 600;
+  letter-spacing: .05em; margin: 0 0 5px;
+}
+.orn { text-align: center; color: #B08B45; font-size: 9pt; margin-bottom: 9mm; }
+h3.bar {
+  font-size: 13.5pt; color: #33302B; font-weight: 700;
+  border-left: 4px solid #6B635B; padding-left: 11px;
+  margin: 7mm 0 4mm; line-height: 1.5;
+}
+h4.sub { font-size: 11pt; color: #6A2E33; font-weight: 700; margin: 5mm 0 2.5mm; }
+
+/* ---------- 正文 ---------- */
+p { margin: 0 0 1em; text-align: justify; }
+strong { color: #2F2A25; font-weight: 700; }
+em.hlx { color: #6A2E33; font-style: normal; font-weight: 700; }
+.lead { color: #6A2E33; font-weight: 700; }
+
+.box {
+  background: #F5EFE1; border: 1px solid #E7DCC6;
+  padding: 11px 16px; margin: 4mm 0 5mm;
+}
+.box p { margin: 0 0 .6em; }
+.box p:last-child { margin-bottom: 0; }
+
+ol.numlist { list-style: none; padding-left: 0; margin: 0 0 1em; }
+ol.numlist li { margin-bottom: .55em; text-align: justify; color: #4A4540; }
+ol.numlist .n { color: #A98746; font-weight: 700; margin-right: .4em; }
+
+/* ---------- 封面信息表 ---------- */
+table.infotbl { width: 100%; border-collapse: collapse; margin: 3mm 0 7mm; font-size: 10pt; }
+table.infotbl th {
+  background: #ECE1C7; color: #4A4038; font-weight: 600;
+  border: 1px solid #EDE3CF; padding: 6px 10px; text-align: left;
+}
+table.infotbl td { border: 1px solid #EDE3CF; padding: 6px 10px; color: #3A352F; }
+table.infotbl tbody tr:nth-child(even) td { background: #F8F2E4; }
+
+/* ---------- 流年速览表 ---------- */
+table.yeartbl { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 2mm 0 5mm; }
+table.yeartbl th {
+  background: #FAF5E9; color: #4A4038; font-weight: 600;
+  border: 1px solid #E9DFCC; padding: 4px 9px; text-align: left;
+}
+table.yeartbl td { border: 1px solid #E9DFCC; padding: 4px 9px; background: #FFFFFF; color: #3A352F; }
+table.yeartbl td.star { text-align: center; color: #B08B45; font-size: 10.5pt; }
+
+/* ---------- 时间轴 ---------- */
+.sec { break-before: page; }
+.decade { margin-bottom: 8mm; }
+.ky { margin: 0 0 .85em; text-align: justify; }
+.ky .head { color: #6A2E33; font-weight: 700; }
+.ky .lead { white-space: nowrap; }
+
+/* ---------- 其他 ---------- */
+.badge-current {
+  color: #A98746; border: 1px solid #D8C69A; border-radius: 3px;
+  padding: 0 7px; font-size: 9pt; margin-left: 7px; vertical-align: 1px;
+  white-space: nowrap;
+}
+.blessing { text-align: center; font-size: 13pt; color: #423D38; line-height: 2.5; letter-spacing: .1em; margin-top: 13mm; }
+.footnote { font-size: 9pt; color: #8A837A; margin-top: 6mm; text-align: center; }

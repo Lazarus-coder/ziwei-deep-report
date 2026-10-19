@@ -1,0 +1,18 @@
+{
+  "name": "ziwei-deep-report",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "紫微斗数深度分析报告生成器：出生信息 + 真太阳时校正 -> iztro 排盘 -> 结构化数据 -> HTML -> Chrome PDF",
+  "scripts": {
+    "data": "node scripts/build-report-data.mjs",
+    "render": "node render/render-report.mjs"
+  },
+  "dependencies": {
+    "iztro": "2.5.0",
+    "lunar-javascript": "^1.7.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
