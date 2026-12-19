@@ -92,27 +92,50 @@ function renderSection(sec) {
 
 // ---------- 运程时间轴 ----------
 function renderTimeline() {
-  const tl = content.timeline || {};
+  const tl = content.timeline;
+  if (!Array.isArray(tl?.decades) || tl.decades.length !== 8) {
+    throw new Error("timeline.decades 必须按顺序包含前八个大限");
+  }
+  const allYears = new Set(data.liunian.map((row) => String(row.year)));
+  if (data.liunian.length !== 80 || allYears.size !== 80) throw new Error("liunian 应有 80 个不同的流年");
+  for (const year of allYears) {
+    const note = content.yearNotes?.[year];
+    if (typeof note !== "string" || !note.trim()) throw new Error(`yearNotes.${year} 缺少流年主题`);
+  }
+  for (const field of ["yearNotes", "yearStars"]) {
+    for (const year of Object.keys(content[field] || {})) {
+      if (!allYears.has(year)) throw new Error(`${field}.${year} 不在本盘流年内`);
+    }
+  }
   const introBoxes = (tl.introBoxes || [])
     .map((b) => `<p><span class="lead">${esc(b.title)}</span>　${fmt(b.x)}</p>`)
     .join("");
-  const decadeHtml = (tl.decades || [])
-    .map((d) => {
-      const meta = data.decades[d.no - 1] || {};
-      const range = meta.range ? `虚${meta.range[0]}-${meta.range[1]} / 公历${meta.startYear}-${meta.endYear}` : d.range || "";
-      const palace = meta.palace ? `${meta.palace}限` : d.palace || "";
+  const decadeHtml = tl.decades
+    .map((d, i) => {
+      const meta = data.decades[i];
+      if (!meta || d?.no !== i + 1 || d.no !== meta.no) throw new Error(`timeline.decades[${i}].no 应为 ${i + 1}`);
+      const years = data.liunian.filter((y) => y.age >= meta.range[0] && y.age <= meta.range[1]);
+      if (years.length !== 10) throw new Error(`第 ${d.no} 限流年数据不完整`);
+      const seen = new Set();
+      const range = `虚${meta.range[0]}-${meta.range[1]} / 公历${meta.startYear}-${meta.endYear}`;
+      const palace = `${meta.palace}限`;
       const badge = d.current ? `<span class="badge-current">当前</span>` : "";
       const ky = (d.keyYears || [])
         .map((k) => {
+          // 旧文案的 head 只取年份，干支和虚岁始终来自排盘。
+          const year = k.year ?? Number(k.head?.match(/^\s*(\d{4})(?!\d)/)?.[1]);
+          const row = years.find((y) => y.year === year);
+          if (!row || seen.has(year)) throw new Error(`第 ${d.no} 限 keyYears 年份无效或重复：${year}`);
+          seen.add(year);
+          const head = `${year} ${row.ganZhi}｜虚${row.age}｜${row.ganZhi}年`;
           const star = k.star ? `｜★${esc(k.star)}` : "";
-          return `<p class="ky"><span class="head">${esc(k.head)}${star}</span> - <span class="lead">可能事象范围：</span>${fmt(k.x)}` +
+          return `<p class="ky"><span class="head">${esc(head)}${star}</span> - <span class="lead">可能事象范围：</span>${fmt(k.x)}` +
             (k.ji ? ` - <span class="lead">吉凶：</span>${esc(k.ji)}` : "") +
             (k.impact ? ` - <span class="lead">影响度：</span>${esc(k.impact)}` : "") +
             (k.advice ? ` - <span class="lead">建议：</span>${fmt(k.advice)}` : "") +
             `</p>`;
         })
         .join("");
-      const years = (data.liunian || []).filter((y) => meta.range && y.age >= meta.range[0] && y.age <= meta.range[1]);
       const rows = years
         .map((y) => {
           const note = (content.yearNotes || {})[String(y.year)] || "";
